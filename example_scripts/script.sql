@@ -1,0 +1,13 @@
+SELECT TOP (1000) [id]
+      ,[event]
+      ,[computer]
+      ,[operator]
+      ,[source]
+      ,[sourceid]
+      ,[executionid]
+      ,[starttime]
+      ,[endtime]
+      ,[datacode]
+      ,[databytes]
+      ,[message]
+  FROM [dbo].[sysssislog] ;

@@ -1,0 +1,92 @@
+# Visual Studio / .NET generated gitignore
+# See https://github.com/github/gitignore/blob/main/VisualStudio.gitignore and https://github.com/github/gitignore/blob/main/Global/DotNet.gitignore
+
+# Build results
+[Bb]in/
+[Oo]bj/
+out/
+
+# Visual Studio files
+.vs/
+.vscode/
+*.code-workspace
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+*.ipr
+*.iws
+
+# NuGet
+*.nupkg
+*.snupkg
+.packages/
+packages/
+.nuget/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Publish outputs
+publish/
+*.Publish.xml
+
+# Logs and databases
+*.log
+TestResults/
+*.trx
+*.db
+*.bak
+
+# Debugger and profiler
+*.userprefs
+*.memprof
+*.dump
+*.dmp
+*.stackdump
+
+# Rider caches
+.idea/
+*.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper*/
+
+# Coverage results
+coverage*
+*.coverage
+*.coveragexml
+
+# Temporary files
+*.tmp
+*.temp
+
+# dotnet local tool/state
+.dotnet/tools/
+
+# avoid checking in publish and website/node_modules
+wwwroot/node_modules/
+node_modules/
+
+# Cake build
+tools/**/packages.config
+
+# Visual Studio Code workspace history
+.history/
+
+# End of file
