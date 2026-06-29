@@ -67,19 +67,17 @@ Note: Command-line flags (`--no-reuse` / `-n` and `--reuse` / `-r`) override the
 
 ## Usage
 
-## Usage
-
 Once the app starts, enter a T-SQL statement at the prompt, for example:
 
 ```sql
-SELECT TOP 10 * FROM dbo.YourTable;
+> SELECT TOP 10 * FROM dbo.YourTable;
 ```
 
 You can also run a SQL script from disk by entering either of these commands:
 
 ```text
-file C:\path\to\script.sql
-@C:\path\to\script.sql
+> file C:\path\to\script.sql
+> @C:\path\to\script.sql
 ```
 
 Example scripts included in example_scripts/
@@ -87,8 +85,8 @@ Example scripts included in example_scripts/
 The repository includes several example SQL scripts (copied to the application's output directory at build). Run them from the interactive prompt using their relative path, for example:
 
 ```text
-file example_scripts\script.sql
-@example_scripts\script_get_resultsets.sql
+> file example_scripts\script.sql
+> @example_scripts\script_get_resultsets.sql
 ```
 
 Brief descriptions:
@@ -116,7 +114,7 @@ Type `exit` to quit.
 
 - ADO.NET connection pooling is still in effect for other scenarios (for example, if you open new `SqlConnection` instances elsewhere). If you need to force a new server session for each execution (guaranteeing a different SQL Server session id/SPID), either disable pooling in the connection string (`Pooling=false;`) or explicitly clear pools with `SqlConnection.ClearPool` / `SqlConnection.ClearAllPools`.
 
-Examples
+### Examples
 
 - Reuse the same session (default behavior): the app opens the connection once and uses it for all commands during that run.
 
@@ -139,7 +137,7 @@ dotnet run -- -r          # reuse a single connection for the whole interactive 
 
 These options let you choose whether session-scoped state (temp tables, SET options) persists across commands or each execution runs in an isolated session.
 
-Interactive runtime command
+### Interactive runtime command
 
 You can also toggle the reuse behavior at runtime from within the interactive session using the `:` prefix commands:
 
