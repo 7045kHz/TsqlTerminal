@@ -1,8 +1,10 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.5.2.0
+# Visual Studio Version 18
+VisualStudioVersion = 18.7.11919.86 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TsqlTerminal", "TsqlTerminal.csproj", "{C8BDE97C-8B06-0F3B-F5B4-757116463E9B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TsqlTerminalTests", "TsqlTerminalTests\TsqlTerminalTests.csproj", "{8BF20CA6-268F-4951-B09F-5BA38C5CB4C7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -14,6 +16,10 @@ Global
 		{C8BDE97C-8B06-0F3B-F5B4-757116463E9B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C8BDE97C-8B06-0F3B-F5B4-757116463E9B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C8BDE97C-8B06-0F3B-F5B4-757116463E9B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8BF20CA6-268F-4951-B09F-5BA38C5CB4C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8BF20CA6-268F-4951-B09F-5BA38C5CB4C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8BF20CA6-268F-4951-B09F-5BA38C5CB4C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8BF20CA6-268F-4951-B09F-5BA38C5CB4C7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

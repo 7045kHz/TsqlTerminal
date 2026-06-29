@@ -1,9 +1,8 @@
-﻿using System;
-using Microsoft.Data.SqlClient;
+﻿using Microsoft.Data.SqlClient;
 
-class Program
+public static class Program
 {
-    static void Main(string[] args)
+    public static void Main(string[] args)
     {
         Console.WriteLine("T-SQL Terminal");
         Console.WriteLine("Type 'exit' to quit.");
@@ -256,7 +255,7 @@ class Program
         return string.Join(Environment.NewLine, lines);
     }
 
-    static bool TryResolveSqlFileCommand(string input, out string? filePath)
+    public static bool TryResolveSqlFileCommand(string input, out string? filePath)
     {
         filePath = null;
         string trimmedInput = input.Trim();
