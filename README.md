@@ -89,6 +89,12 @@ The repository includes several example SQL scripts (copied to the application's
 > @example_scripts\script_get_resultsets.sql
 ```
 
+You can also toggle the reuse behavior at runtime from within the interactive session using the `:` prefix commands:
+
+- `:reuse on` or `:reuse off` — enable or disable reusing a single connection for the remainder of the session.
+- `:mode` — show the current reuse mode and, when reuse is enabled, the current SQL Server session id (SPID).
+- `:help` — show the internal command list.
+  
 Brief descriptions:
 
 - example_scripts/script.sql — Simple query against dbo.sysssislog that selects the top 1000 rows; useful to verify connectivity and view SSIS logging rows.
