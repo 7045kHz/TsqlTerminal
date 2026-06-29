@@ -1,10 +1,10 @@
 # TsqlTerminal
 
-TsqlTerminal is a small .NET console application for connecting to a SQL Server database and running T-SQL statements interactively.
+TsqlTerminal is a small .NET console application for connecting to a SQL Server database and running T-SQL statements interactively. It connects to any accessible SQL Server instance (a local installation is not required) and is cross-platform — it runs on both Windows and Linux using .NET 10.
 
 ## What it does
 
-The app:
+TsqlTerminal:
 - reads a SQL Server connection string from the `DB_CONNECT` environment variable
 - validates the connection on startup and reports connection failures
 - opens a connection and starts an interactive command loop
@@ -18,7 +18,11 @@ The app:
 
 ## Setup
 
-1. Set the connection string environment variable:
+1. Environment variables
+
+Set the environment variables the app reads:
+
+DB_CONNECT (required) - SQL Server connection string. Examples:
 
    PowerShell (SQL login):
    ```powershell
@@ -40,12 +44,28 @@ The app:
    set DB_CONNECT=Server=your-server;Database=your-database;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;
    ```
 
+REUSE_CONNECTION (optional) - Controls whether the app reuses a single SqlConnection for the interactive session. Valid values: `true` or `false`. If not set, the app uses its default behavior (reuse enabled).
+
+   PowerShell:
+   ```powershell
+   $env:REUSE_CONNECTION = "true"
+   ```
+
+   Command Prompt (cmd.exe):
+   ```cmd
+   set REUSE_CONNECTION=true
+   ```
+
+Note: Command-line flags (`--no-reuse` / `-n` and `--reuse` / `-r`) override the environment variable. You can also toggle reuse at runtime from the interactive prompt (see Interactive runtime command below).
+
 2. Build and run the app:
 
    ```bash
    dotnet build
    dotnet run
    ```
+
+## Usage
 
 ## Usage
 
@@ -61,6 +81,23 @@ You can also run a SQL script from disk by entering either of these commands:
 file C:\path\to\script.sql
 @C:\path\to\script.sql
 ```
+
+Example scripts included in example_scripts/
+
+The repository includes several example SQL scripts (copied to the application's output directory at build). Run them from the interactive prompt using their relative path, for example:
+
+```text
+file example_scripts\script.sql
+@example_scripts\script_get_resultsets.sql
+```
+
+Brief descriptions:
+
+- example_scripts/script.sql — Simple query against dbo.sysssislog that selects the top 1000 rows; useful to verify connectivity and view SSIS logging rows.
+- example_scripts/script_get_resultsets.sql — Demonstrates building a temporary table, generating a WITH RESULT SETS specification from temp table metadata, and executing dynamic SQL with that result-set definition. Prints the generated EXEC wrapper and executes inside a TRY/CATCH.
+- example_scripts/script_session.sql — Creates a session-scoped temp table (#temptable2) to demonstrate that temp tables and other session state persist when connection reuse is enabled.
+- example_scripts/script_temptable.sql — Creates a temp table and then generates a CREATE TABLE script for the temp table by reading tempdb metadata (useful for reproducing table schema outside the session).
+- example_scripts/ssis_logging_report.sql — A larger example that aggregates SSIS sysssislog data into package run statistics and detailed execution timelines for reporting and analysis.
 
 Type `exit` to quit.
 
@@ -91,8 +128,7 @@ Server=...;Database=...;User Id=...;Password=...;Pooling=false;Encrypt=True;Trus
 
 Toggle reuse behavior
 
- - CLI flag: pass `--no-reuse` or `-n` to open a fresh connection per command, or pass `--reuse` or `-r` to explicitly reuse a single connection (default).
- - Environment variable: set `REUSE_CONNECTION=true` or `REUSE_CONNECTION=false` to control the default behavior. Command-line flags override the environment variable.
+ - CLI flag: pass `--no-reuse` or `-n` to open a fresh connection per command, or pass `--reuse` or `-r` to explicitly reuse a single connection (default). Command-line flags override environment variables (see Setup above).
 
 Examples:
 
